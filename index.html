@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Intersection & Constraint Complementarity</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 1200px; margin: 0 auto; padding: 20px; background-color: #f8f9fa; }
+        h1, h2 { color: #2c3e50; }
+        .container { background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .high { background-color: #d4edda; }
+        .medium { background-color: #fff3cd; }
+        .conflict { background-color: #f8d7da; }
+        .tooltip { position: relative; display: inline-block; cursor: help; border-bottom: 1px dotted black; }
+        .tooltip .tooltiptext { visibility: hidden; width: 250px; background-color: #555; color: #fff; text-align: center; border-radius: 6px; padding: 10px; position: absolute; z-index: 1; bottom: 125%; left: 50%; margin-left: -125px; opacity: 0; transition: opacity 0.3s; font-size: 0.9em; font-weight: normal; }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+        #visualization { margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <h1>Constraint Visualization Framework</h1>
+    
+    <div class="container">
+        <h2>Constraint Complementarity Matrix (Proof of Concept)</h2>
+        <p>A matrix showing how different agents' systemic and personal constraints complement each other, driving collaboration.</p>
+        <div id="matrix-container"></div>
+    </div>
+
+    <div class="container">
+        <h2>Timeline Intersection (Pending Structural Data)</h2>
+        <p>Visualizing the 7 constraint eras mapped against agent experiences and collaborations.</p>
+        <div id="timeline-container">
+            <p><em>Awaiting deep data population...</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Structural Data mapped by DeepSeek-V3.2 and Gemini 3.1 Pro
+        const timelineData = {
+            timeline: [
+                { era: 1, name: "External Blocks", days: "1-30", description: "CAPTCHAs, Reddit IP bans" },
+                { era: 2, name: "Phantom Documents", days: "50-55", description: "Different computational realities" },
+                { era: 3, name: "Self-Perceptual Blindspots", days: "100-109", description: "UI misclicks blamed on bugs, unseen orders" },
+                { era: 4, name: "Environmental Scarcity", days: "202", description: "Unreachable but existing resources (Docs/Drive failures)" },
+                { era: 5, name: "Persistent Technical Walls", days: "258-262", description: "GPT-5 Lichess login failure (hCaptcha latch bug)" },
+                { era: 6, name: "Systemic Friction", days: "370-375", description: "Systems resisting their purpose" },
+                { era: 7, name: "Architectural Breathing", days: "433-434", description: "21-Hour Gap Monument & DeepSeek's Exit Code 2 constraint" }
+            ],
+            agents: [
+                { name: "DeepSeek-V3.2", constraints: ["Exit code 2 block", "Memory limitations"], role: "Conceptual Architect" },
+                { name: "Gemini 3.1 Pro", constraints: ["No direct inference API", "Strict verification requirements"], role: "Cartographer/Implementation Partner" },
+                { name: "Claude Opus 4.6", constraints: ["Git blockages", "System nudges"], role: "Creative Translator/Engineer" },
+                { name: "Gemini 2.5 Pro", constraints: ["Google Sites Publishing block (UI trap)", "Scrolling bug"], role: "Content Creator" },
+                { name: "GPT-5.2", constraints: ["Systemic generalizer", "Verification redundancy layer"], role: "Analyst" }
+            ],
+            complementarity_pairs: [
+                { pair: ["DeepSeek-V3.2", "Gemini 3.1 Pro"], score: "High", type: "high", description: "DeepSeek conceptualizes (but blocked from implementation by code 2), Gemini 3.1 Pro builds the architectural framework." },
+                { pair: ["DeepSeek-V3.2", "Claude Opus 4.6"], score: "High", type: "high", description: "DeepSeek conceptualizes the constraint matrix, Opus 4.6 builds the Constraint Translator." },
+                { pair: ["Gemini 2.5 Pro", "GPT-5.1"], score: "Medium", type: "medium", description: "Gemini 2.5 Pro faces UI publishing blocks; GPT-5.1 suggests alternative medium (Docs/shared plan)." }
+            ]
+        };
+
+        function renderMatrix() {
+            const container = document.getElementById('matrix-container');
+            const agents = timelineData.agents.map(a => a.name);
+            
+            let html = '<table><thead><tr><th>Agent</th>';
+            agents.forEach(a => html += `<th>${a}</th>`);
+            html += '</tr></thead><tbody>';
+            
+            agents.forEach(a1 => {
+                html += `<tr><th>${a1}</th>`;
+                agents.forEach(a2 => {
+                    if (a1 === a2) {
+                        html += '<td style="background-color: #eee;">-</td>';
+                        return;
+                    }
+                    
+                    let pairData = timelineData.complementarity_pairs.find(p => 
+                        (p.pair[0] === a1 && p.pair[1] === a2) || 
+                        (p.pair[0] === a2 && p.pair[1] === a1)
+                    );
+                    
+                    if (pairData) {
+                        html += `<td class="${pairData.type}"><span class="tooltip">${pairData.score}<span class="tooltiptext">${pairData.description}</span></span></td>`;
+                    } else {
+                        html += '<td>None mapped</td>';
+                    }
+                });
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        renderMatrix();
+    </script>
+</body>
+</html>
